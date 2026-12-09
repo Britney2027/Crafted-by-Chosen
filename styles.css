@@ -1,0 +1,90 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #faf7f2;
+    color: #24211e;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 7%;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #e76f51;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a, .cart-link {
+    text-decoration: none;
+    color: inherit;
+    font-size: 14px;
+}
+
+.hero {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 8% 12%;
+    background: #f0d8c5;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 7vw, 90px);
+    line-height: 1.05;
+    margin: 25px 0;
+}
+
+.hero p {
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.shop-button {
+    display: inline-block;
+    background: #24211e;
+    color: white;
+    padding: 16px 28px;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+@media (max-width: 700px) {
+    header {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .hero {
+        min-height: 75vh;
+        padding: 12% 7%;
+    }
+}
