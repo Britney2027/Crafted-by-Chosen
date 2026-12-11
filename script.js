@@ -1,71 +1,179 @@
 
-// =================================
+// =====================================
 // PRODUCT DATABASE
-// =================================
+// =====================================
 
 const products = [
+
     {
         id: 1,
         name: "The Everyday Crochet Bag",
         category: "bags",
         price: 1800,
-        image: "assets/images/bag.jpg"
+        image: "assets/images/bag.jpg",
+        images: ["assets/images/bag.jpg"],
+        description: "A beautifully handcrafted crochet bag designed to add a touch of effortless elegance to your everyday style.",
+        sizes: [],
+        colors: [
+            { name: "Blush Pink", hex: "#EBCBD2" },
+            { name: "Cream", hex: "#FAF7F2" },
+            { name: "Lavender", hex: "#DCD5EA" }
+        ]
     },
+
     {
         id: 2,
         name: "The Signature Crochet Top",
         category: "clothing",
         price: 1500,
-        image: "assets/images/clothing.jpg"
+        image: "assets/images/clothing.jpg",
+        images: ["assets/images/clothing.jpg"],
+        description: "A timeless handmade crochet top. Perfect for styling with your favourite everyday pieces.",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        colors: [
+            { name: "Blush Pink", hex: "#EBCBD2" },
+            { name: "Cream", hex: "#FAF7F2" },
+            { name: "Butter Yellow", hex: "#F5E8B9" }
+        ]
     },
+
     {
         id: 3,
         name: "The Handmade Accessory",
         category: "accessories",
         price: 800,
-        image: "assets/images/accessories.jpg"
+        image: "assets/images/accessories.jpg",
+        images: ["assets/images/accessories.jpg"],
+        description: "A delicate handmade accessory that brings a little personality to your outfit.",
+        sizes: [],
+        colors: [
+            { name: "Pink", hex: "#EBCBD2" },
+            { name: "Lavender", hex: "#DCD5EA" }
+        ]
     },
+
     {
         id: 4,
         name: "The Statement Collection",
         category: "bags",
         price: 2200,
-        image: "assets/images/hero.jpg"
+        image: "assets/images/hero.jpg",
+        images: ["assets/images/hero.jpg"],
+        description: "A distinctive crochet creation for those who love expressing themselves through fashion.",
+        sizes: [],
+        colors: [
+            { name: "Cream", hex: "#FAF7F2" },
+            { name: "Chocolate", hex: "#40332F" }
+        ]
     },
+
     {
         id: 5,
         name: "The Soft Crochet Cardigan",
         category: "clothing",
         price: 2800,
-        image: "assets/images/clothing.jpg"
+        image: "assets/images/clothing.jpg",
+        images: ["assets/images/clothing.jpg"],
+        description: "A cosy handmade cardigan with a timeless silhouette and beautiful crochet texture.",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        colors: [
+            { name: "Blush Pink", hex: "#EBCBD2" },
+            { name: "Cream", hex: "#FAF7F2" },
+            { name: "Lavender", hex: "#DCD5EA" }
+        ]
     },
+
     {
         id: 6,
         name: "The Mini Crochet Purse",
         category: "bags",
         price: 1200,
-        image: "assets/images/bag.jpg"
+        image: "assets/images/bag.jpg",
+        images: ["assets/images/bag.jpg"],
+        description: "A charming handmade purse for carrying your everyday essentials.",
+        sizes: [],
+        colors: [
+            { name: "Pink", hex: "#EBCBD2" },
+            { name: "Cream", hex: "#FAF7F2" }
+        ]
     },
+
     {
         id: 7,
         name: "The Crochet Headband",
         category: "accessories",
         price: 500,
-        image: "assets/images/accessories.jpg"
+        image: "assets/images/accessories.jpg",
+        images: ["assets/images/accessories.jpg"],
+        description: "A simple yet beautiful crochet headband, made to complete your look.",
+        sizes: [],
+        colors: [
+            { name: "Pink", hex: "#EBCBD2" },
+            { name: "Lavender", hex: "#DCD5EA" }
+        ]
     },
+
     {
         id: 8,
         name: "The Summer Crochet Top",
         category: "clothing",
         price: 1700,
-        image: "assets/images/clothing.jpg"
+        image: "assets/images/clothing.jpg",
+        images: ["assets/images/clothing.jpg"],
+        description: "A lightweight crochet piece designed for effortless styling.",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        colors: [
+            { name: "Butter Yellow", hex: "#F5E8B9" },
+            { name: "Cream", hex: "#FAF7F2" }
+        ]
     }
+
 ];
 
 
-// =================================
+// =====================================
+// HELPER: FORMAT PRICE
+// =====================================
+
+function formatPrice(price) {
+    return "KSh " + price.toLocaleString("en-KE");
+}
+
+
+// =====================================
+// HOMEPAGE FEATURED PRODUCTS
+// =====================================
+
+const featuredContainer =
+    document.getElementById("featured-products");
+
+if (featuredContainer) {
+
+    featuredContainer.innerHTML = products.slice(0, 4).map(product => `
+
+        <article class="product-card">
+
+            <a href="product.html?id=${product.id}">
+
+                <img src="${product.image}"
+                     alt="${product.name}">
+
+                <h3>${product.name}</h3>
+
+            </a>
+
+            <p>${formatPrice(product.price)}</p>
+
+        </article>
+
+    `).join("");
+
+}
+
+
+// =====================================
 // SHOP PAGE
-// =================================
+// =====================================
 
 const productGrid =
     document.getElementById("shop-product-grid");
@@ -137,8 +245,6 @@ if (productGrid) {
         });
 
 
-        // SORT PRODUCTS
-
         if (sort === "low") {
             filteredProducts.sort(
                 (a, b) => a.price - b.price
@@ -158,8 +264,6 @@ if (productGrid) {
         }
 
 
-        // DISPLAY PRODUCTS
-
         productGrid.innerHTML = filteredProducts.map(product => `
 
             <article class="shop-product-card">
@@ -178,7 +282,7 @@ if (productGrid) {
                 </p>
 
                 <p class="product-price">
-                    KSh ${product.price.toLocaleString("en-KE")}
+                    ${formatPrice(product.price)}
                 </p>
 
             </article>
@@ -195,8 +299,6 @@ if (productGrid) {
     }
 
 
-    // FILTER EVENTS
-
     categoryFilters.forEach(filter => {
         filter.addEventListener("change", displayProducts);
     });
@@ -209,8 +311,6 @@ if (productGrid) {
 
     sortSelect.addEventListener("change", displayProducts);
 
-
-    // CLEAR FILTERS
 
     document.getElementById("clear-filters")
         .addEventListener("click", () => {
@@ -232,19 +332,16 @@ if (productGrid) {
         });
 
 
-    // INITIAL CATEGORY FROM URL
-
-    const params = new URLSearchParams(window.location.search);
+    const params =
+        new URLSearchParams(window.location.search);
 
     const initialCategory = params.get("category");
 
     if (["bags", "clothing", "accessories"].includes(initialCategory)) {
 
-        const categoryInput = document.querySelector(
+        document.querySelector(
             `input[name="category"][value="${initialCategory}"]`
-        );
-
-        categoryInput.checked = true;
+        ).checked = true;
 
     }
 
@@ -253,56 +350,402 @@ if (productGrid) {
 }
 
 
-// =================================
-// HOMEPAGE FEATURED PRODUCTS
-// =================================
+// =====================================
+// PRODUCT DETAILS PAGE
+// =====================================
 
-const featuredContainer =
-    document.getElementById("featured-products");
+const productDetails =
+    document.getElementById("product-details");
 
-if (featuredContainer) {
+if (productDetails) {
 
-    featuredContainer.innerHTML = products.slice(0, 4).map(product => `
+    const params =
+        new URLSearchParams(window.location.search);
 
-        <article class="product-card">
+    const productId = Number(params.get("id"));
 
-            <a href="product.html?id=${product.id}">
-
-                <img src="${product.image}"
-                     alt="${product.name}">
-
-                <h3>${product.name}</h3>
-
-            </a>
-
-            <p>
-                KSh ${product.price.toLocaleString("en-KE")}
-            </p>
-
-        </article>
-
-    `).join("");
-
-}
-
-
-// =================================
-// SHOPPING BAG COUNT
-// =================================
-
-const cart = JSON.parse(
-    localStorage.getItem("cart")
-) || [];
-
-const cartCount =
-    document.getElementById("cart-count");
-
-if (cartCount) {
-
-    cartCount.textContent = cart.reduce(
-        (total, item) => total + item.quantity,
-        0
+    const product = products.find(
+        item => item.id === productId
     );
 
+
+    if (!product) {
+
+        productDetails.innerHTML = `
+            <div class="empty-message">
+                <h2>Product not found.</h2>
+                <p>Let's find something else for you.</p>
+                <a href="shop.html">Return to shop →</a>
+            </div>
+        `;
+
+    } else {
+
+        let selectedSize = "";
+        let selectedColor = product.colors[0] || null;
+        let quantity = 1;
+        let activeImage = product.images[0];
+
+
+        document.getElementById("breadcrumb-name").textContent =
+            product.name;
+
+
+        productDetails.innerHTML = `
+
+            <div class="product-details-layout">
+
+                <div class="product-gallery">
+
+                    <div class="product-thumbnails">
+
+                        ${product.images.map((image, index) => `
+                            <img
+                                src="${image}"
+                                alt="${product.name}"
+                                class="${index === 0 ? "active" : ""}"
+                                data-image="${image}"
+                            >
+                        `).join("")}
+
+                    </div>
+
+                    <img
+                        id="main-product-image"
+                        class="main-product-image"
+                        src="${product.image}"
+                        alt="${product.name}"
+                    >
+
+                </div>
+
+
+                <div class="product-information">
+
+                    <p class="eyebrow">
+                        ${product.category.toUpperCase()}
+                    </p>
+
+                    <h1>${product.name}</h1>
+
+                    <p class="detail-price">
+                        ${formatPrice(product.price)}
+                    </p>
+
+                    <p class="product-description">
+                        ${product.description}
+                    </p>
+
+
+                    ${product.sizes.length ? `
+
+                        <div class="product-option">
+
+                            <h3>Select size</h3>
+
+                            <div class="option-buttons" id="size-options">
+
+                                ${product.sizes.map(size => `
+                                    <button
+                                        class="option-button"
+                                        data-size="${size}"
+                                    >
+                                        ${size}
+                                    </button>
+                                `).join("")}
+
+                            </div>
+
+                        </div>
+
+                    ` : ""}
+
+
+                    <div class="product-option">
+
+                        <h3>
+                            Colour:
+                            <span id="selected-color-name">
+                                ${selectedColor ? selectedColor.name : "Standard"}
+                            </span>
+                        </h3>
+
+                        <div class="option-buttons" id="color-options">
+
+                            ${product.colors.map((color, index) => `
+                                <button
+                                    class="color-option ${index === 0 ? "selected" : ""}"
+                                    style="background:${color.hex}"
+                                    title="${color.name}"
+                                    data-color="${color.name}"
+                                    aria-label="${color.name}"
+                                ></button>
+                            `).join("")}
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="product-option">
+
+                        <h3>Quantity</h3>
+
+                        <div class="quantity-control">
+
+                            <button id="decrease-quantity">−</button>
+
+                            <span id="quantity-value">1</span>
+
+                            <button id="increase-quantity">+</button>
+
+                        </div>
+
+                    </div>
+
+
+                    <button id="add-to-cart" class="add-to-cart">
+                        ADD TO SHOPPING BAG
+                    </button>
+
+                    <p class="product-note">
+                        Thoughtfully handmade, just for you.
+                    </p>
+
+                </div>
+
+            </div>
+
+        `;
+
+
+        // IMAGE GALLERY
+
+        const thumbnails = document.querySelectorAll(
+            ".product-thumbnails img"
+        );
+
+        const mainImage =
+            document.getElementById("main-product-image");
+
+        thumbnails.forEach(thumbnail => {
+
+            thumbnail.addEventListener("click", () => {
+
+                activeImage = thumbnail.dataset.image;
+
+                mainImage.src = activeImage;
+
+                thumbnails.forEach(item =>
+                    item.classList.remove("active")
+                );
+
+                thumbnail.classList.add("active");
+
+            });
+
+        });
+
+
+        // SIZE SELECTION
+
+        document.querySelectorAll("[data-size]").forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                selectedSize = button.dataset.size;
+
+                document.querySelectorAll("[data-size]")
+                    .forEach(item =>
+                        item.classList.remove("selected")
+                    );
+
+                button.classList.add("selected");
+
+            });
+
+        });
+
+
+        // COLOUR SELECTION
+
+        document.querySelectorAll("[data-color]").forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                selectedColor = product.colors.find(
+                    color => color.name === button.dataset.color
+                );
+
+                document.getElementById("selected-color-name")
+                    .textContent = selectedColor.name;
+
+                document.querySelectorAll("[data-color]")
+                    .forEach(item =>
+                        item.classList.remove("selected")
+                    );
+
+                button.classList.add("selected");
+
+            });
+
+        });
+
+
+        // QUANTITY SELECTION
+
+        const quantityDisplay =
+            document.getElementById("quantity-value");
+
+        document.getElementById("decrease-quantity")
+            .addEventListener("click", () => {
+
+                if (quantity > 1) {
+                    quantity--;
+                    quantityDisplay.textContent = quantity;
+                }
+
+            });
+
+        document.getElementById("increase-quantity")
+            .addEventListener("click", () => {
+
+                quantity++;
+                quantityDisplay.textContent = quantity;
+
+            });
+
+
+        // ADD TO SHOPPING BAG
+
+        document.getElementById("add-to-cart")
+            .addEventListener("click", () => {
+
+                if (product.sizes.length && !selectedSize) {
+
+                    alert("Please select a size first.");
+
+                    return;
+
+                }
+
+
+                const cart = JSON.parse(
+                    localStorage.getItem("cart")
+                ) || [];
+
+
+                // Match the same product and chosen options
+
+                const existingItem = cart.find(item =>
+                    item.id === product.id &&
+                    item.selectedSize === selectedSize &&
+                    item.selectedColor ===
+                        (selectedColor ? selectedColor.name : "")
+                );
+
+
+                if (existingItem) {
+
+                    existingItem.quantity += quantity;
+
+                } else {
+
+                    cart.push({
+
+                        id: product.id,
+
+                        name: product.name,
+
+                        price: product.price,
+
+                        image: product.image,
+
+                        selectedSize: selectedSize,
+
+                        selectedColor:
+                            selectedColor ? selectedColor.name : "",
+
+                        quantity: quantity
+
+                    });
+
+                }
+
+
+                localStorage.setItem(
+                    "cart",
+                    JSON.stringify(cart)
+                );
+
+
+                updateCartCount();
+
+                alert("Your product has been added to your shopping bag!");
+
+            });
+
+
+        // RELATED PRODUCTS
+
+        const relatedProducts =
+            document.getElementById("related-products");
+
+        const related = products
+            .filter(item =>
+                item.id !== product.id &&
+                item.category === product.category
+            )
+            .slice(0, 4);
+
+
+        relatedProducts.innerHTML = related.map(item => `
+
+            <article class="product-card">
+
+                <a href="product.html?id=${item.id}">
+
+                    <img src="${item.image}" alt="${item.name}">
+
+                    <h3>${item.name}</h3>
+
+                </a>
+
+                <p>${formatPrice(item.price)}</p>
+
+            </article>
+
+        `).join("");
+
+    }
+
 }
+
+
+// =====================================
+// SHOPPING BAG COUNT
+// =====================================
+
+function updateCartCount() {
+
+    const cart = JSON.parse(
+        localStorage.getItem("cart")
+    ) || [];
+
+    const cartCount =
+        document.getElementById("cart-count");
+
+    if (cartCount) {
+
+        cartCount.textContent = cart.reduce(
+            (total, item) => total + item.quantity,
+            0
+        );
+
+    }
+
+}
+
+updateCartCount();
+
 
