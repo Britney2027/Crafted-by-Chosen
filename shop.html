@@ -7,7 +7,184 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    
+    <div class="announcement">
+        HANDMADE WITH LOVE. WORN WITH CONFIDENCE.
+    </div>
+
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            CRAFTED<span>.</span>
+            <small>BY CHOSEN</small>
+        </a>
+
+        <nav class="navigation">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">Our Story</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <a href="cart.html" class="bag">
+            Shopping Bag (<span id="cart-count">0</span>)
+        </a>
+
+    </header>
+
+    <main class="shop-page">
+
+        <section class="shop-heading">
+
+            <p class="eyebrow">THE LOOPED COLLECTION</p>
+
+            <h1>Find your <em>something.</em></h1>
+
+            <p>
+                Thoughtfully handmade pieces,
+                created to make every moment special.
+            </p>
+
+        </section>
+
+        <section class="shop-layout">
+
+            <!-- FILTER SIDEBAR -->
+
+            <aside class="filter-sidebar">
+
+                <div class="filter-heading">
+                    <h2>Filters</h2>
+                    <button id="clear-filters">Clear all</button>
+                </div>
+
+                <div class="filter-group">
+
+                    <h3>Categories</h3>
+
+                    <label>
+                        <input type="radio" name="category"
+                               value="all" checked>
+                        All products
+                    </label>
+
+                    <label>
+                        <input type="radio" name="category"
+                               value="bags">
+                        Bags
+                    </label>
+
+                    <label>
+                        <input type="radio" name="category"
+                               value="clothing">
+                        Clothing
+                    </label>
+
+                    <label>
+                        <input type="radio" name="category"
+                               value="accessories">
+                        Accessories
+                    </label>
+
+                </div>
+
+                <div class="filter-group">
+
+                    <h3>Price range</h3>
+
+                    <label>
+                        <input type="radio" name="price"
+                               value="all" checked>
+                        All prices
+                    </label>
+
+                    <label>
+                        <input type="radio" name="price"
+                               value="under1000">
+                        Under KSh 1,000
+                    </label>
+
+                    <label>
+                        <input type="radio" name="price"
+                               value="1000to2000">
+                        KSh 1,000 – 2,000
+                    </label>
+
+                    <label>
+                        <input type="radio" name="price"
+                               value="above2000">
+                        Above KSh 2,000
+                    </label>
+
+                </div>
+
+            </aside>
+
+            <!-- PRODUCT COLLECTION -->
+
+            <section class="shop-products">
+
+                <div class="shop-toolbar">
+
+                    <p id="product-count">Our collection</p>
+
+                    <div class="shop-controls">
+
+                        <input
+                            type="search"
+                            id="product-search"
+                            placeholder="Search products..."
+                        >
+
+                        <select id="sort-products">
+                            <option value="default">Sort by: Featured</option>
+                            <option value="low">Price: Low to High</option>
+                            <option value="high">Price: High to Low</option>
+                            <option value="az">Name: A to Z</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div id="shop-product-grid"
+                     class="shop-product-grid">
+
+                </div>
+
+                <p id="empty-message" class="empty-message"
+                   hidden>
+                    No products found. Try changing your filters.
+                </p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <div>
+            <a href="index.html" class="logo">
+                CRAFTED<span>.</span>
+                <small>BY CHOSEN</small>
+            </a>
+
+            <p>Crafted with intention. Worn with confidence.</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="shop.html">Shop</a>
+            <a href="about.html">Our Story</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <p class="copyright">
+            © 2026 Crafted by Chosen. All rights reserved.
+        </p>
+
+    </footer>
+
 
     <script src="script.js"></script>
 </body>
