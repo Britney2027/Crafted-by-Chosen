@@ -7,7 +7,112 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    
+    <div class="announcement">
+        Crafted with intention. Worn with confidence.
+    </div>
+
+    <header class="header">
+        <a href="index.html" class="logo">
+            CRAFTED<span>.</span>
+            <small>BY CHOSEN</small>
+        </a>
+
+        <nav class="navigation">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">Our Story</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <a href="cart.html" class="bag">
+            Shopping Cart (<span id="cart-count">0</span>)
+        </a>
+
+    </header>
+
+    <main class="cart-page">
+        <div class="cart-heading">
+            <p class="eyebrow">YOUR SELECTION</p>
+            <h1>Shopping Cart</h1>
+            <p>Beautiful pieces, thoughtfully chosen.</p>
+        </div>
+
+        <div class="cart-layout">
+
+            <section class="cart-items-section">
+                <div class="cart-items" id="cart-items">
+                    <!-- Cart products will appear here -->
+                </div>
+
+                <div class="empty-cart" id="empty-cart" hidden>
+                    <h2>Your bag is waiting.</h2>
+                    <p>You haven't added any beautiful pieces yet.</p>
+                    <a href="shop.html" class="continue-shopping">
+                        Explore the collection
+                    </a>
+                </div>
+            </section>
+
+            <aside class="cart-summary" id="cart-summary">
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">KSh 0</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Delivery</span>
+                    <span id="delivery-fee">Calculated at checkout</span>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row total-row">
+                    <strong>Estimated Total</strong>
+                    <strong id="cart-total">KSh 0</strong>
+                </div>
+
+                <button class="checkout-button" id="checkout-button">
+                    Proceed to Checkout
+                </button>
+
+                <a href="shop.html" class="continue-shopping-link">
+                    Continue Shopping
+                </a>
+
+                <p class="cart-note">
+                    Each piece is handmade with love and attention to detail.
+                </p>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div>
+            <a href="index.html" class="logo">
+                CRAFTED<span>.</span>
+                <small>BY CHOSEN</small>
+            </a>
+
+            <p>Crafted with intention. Worn with confidence.</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="shop.html">Shop</a>
+            <a href="about.html">Our Story</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <p class="copyright">
+            © 2026 Crafted by Chosen. All rights reserved.
+        </p>
+
+    </footer>
+
 
     <script src="script.js"></script>
 </body>

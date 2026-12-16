@@ -723,7 +723,7 @@ if (productDetails) {
 
 
 // =====================================
-// SHOPPING BAG COUNT
+// SHOPPING CART COUNT
 // =====================================
 
 function updateCartCount() {
@@ -745,6 +745,135 @@ function updateCartCount() {
     }
 
 }
+
+
+// =====================================
+// SHOPPING CART DISPLAY AND MANAGEMENT
+// =====================================
+
+function renderCart() {
+    const cartItemsContainer = document.getElementById("cart-items");
+    const emptyCart = document.getElementById("empty-cart");
+    const cartSummary = document.getElementById("cart-summary");
+
+    // Only run this function on the cart page
+    if (!cartItemsContainer) return;
+
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    // Show empty cart message when there are no products
+    if (cart.length === 0) {
+        cartItemsContainer.innerHTML = "";
+        emptyCart.hidden = false;
+        cartSummary.hidden = true;
+        updateCartCount();
+        return;
+    }
+
+    emptyCart.hidden = true;
+    cartSummary.hidden = false;
+
+    let subtotal = 0;
+
+    cartItemsContainer.innerHTML = cart.map((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        subtotal += itemTotal;
+
+        return `
+            <div class="cart-item">
+                <img src="${item.image}" alt="${item.name}">
+
+                <div class="cart-item-info">
+                    <h3>${item.name}</h3>
+
+                    <p>Size: ${item.selectedSize || "One Size"}</p>
+                    <p>Colour: ${item.selectedColor || "Default"}</p>
+
+                    <p class="cart-item-price">
+                        ${formatPrice(item.price)}
+                    </p>
+
+                    <div class="cart-item-actions">
+
+                        <div class="quantity-control">
+                            <button type="button"
+                                data-action="decrease"
+                                data-index="${index}">−</button>
+
+                            <span>${item.quantity}</span>
+
+                            <button type="button"
+                                data-action="increase"
+                                data-index="${index}">+</button>
+                        </div>
+
+                        <button type="button"
+                            class="remove-item"
+                            data-action="remove"
+                            data-index="${index}">
+                            Remove
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join("");
+
+    // Update order totals
+    document.getElementById("cart-subtotal").textContent =
+        formatPrice(subtotal);
+
+    document.getElementById("cart-total").textContent =
+        formatPrice(subtotal);
+
+    updateCartCount();
+}
+
+
+// Handle quantity changes and product removal
+const cartItemsElement = document.getElementById("cart-items");
+
+if (cartItemsElement) {
+    cartItemsElement.addEventListener("click", function(event) {
+
+        const button = event.target.closest("button[data-action]");
+
+        if (!button) return;
+
+        const index = Number(button.dataset.index);
+        const action = button.dataset.action;
+
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        if (!cart[index]) return;
+
+        if (action === "increase") {
+            cart[index].quantity++;
+        }
+
+        if (action === "decrease") {
+            cart[index].quantity--;
+
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+        }
+
+        if (action === "remove") {
+            cart.splice(index, 1);
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        renderCart();
+    });
+}
+
+
+// Display saved cart products
+renderCart();
+
 
 updateCartCount();
 
