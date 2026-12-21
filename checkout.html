@@ -7,6 +7,160 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+     <div class="announcement">
+        Crafted with intention. Worn with confidence.
+    </div>
+
+    <header class="header">
+        <a href="index.html" class="logo">Looped by Chosen.</a>
+
+        <nav class="navigation">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">Our Story</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html">Shopping Cart</a>
+        </nav>
+    </header>
+
+    <main class="checkout-page">
+
+        <div class="checkout-heading">
+            <p class="eyebrow">ALMOST YOURS</p>
+            <h1>Checkout</h1>
+            <p>Just a few details before your order is complete.</p>
+        </div>
+
+        <div class="checkout-layout">
+
+            <form id="checkout-form" class="checkout-form">
+
+                <section class="checkout-section">
+                    <h2>01. Your Details</h2>
+
+                    <label for="customer-name">Full Name</label>
+                    <input type="text" id="customer-name"
+                        name="customerName" placeholder="Your full name"
+                        required>
+
+                    <label for="customer-email">Email Address</label>
+                    <input type="email" id="customer-email"
+                        name="customerEmail" placeholder="you@example.com"
+                        required>
+
+                    <label for="customer-phone">Phone Number</label>
+                    <input type="tel" id="customer-phone"
+                        name="customerPhone" placeholder="07XXXXXXXX"
+                        required>
+                </section>
+
+                <section class="checkout-section">
+                    <h2>02. Delivery Details</h2>
+
+                    <label for="delivery-county">County</label>
+                    <input type="text" id="delivery-county"
+                        name="county" placeholder="Your county" required>
+
+                    <label for="delivery-town">Town / Area</label>
+                    <input type="text" id="delivery-town"
+                        name="town" placeholder="Your town or area" required>
+
+                    <label for="delivery-estate">Estate / Street / Building</label>
+                    <input type="text" id="delivery-estate"
+                        name="estate" placeholder="Your delivery location"
+                        required>
+
+                    <label for="delivery-instructions">
+                        Additional Instructions (Optional)
+                    </label>
+                    <textarea id="delivery-instructions"
+                        name="instructions"
+                        placeholder="Any directions that will help us find you?"></textarea>
+                </section>
+
+                <section class="checkout-section">
+                    <h2>03. Payment Method</h2>
+
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod"
+                            value="M-Pesa" checked>
+                        <span>
+                            <strong>M-Pesa</strong>
+                            <small>Payment instructions will be provided after order submission.</small>
+                        </span>
+                    </label>
+
+                    <p class="payment-note">
+                        Online payment integration is not active yet.
+                        No money will be charged through this demo.
+                    </p>
+                </section>
+
+                <button type="submit" class="place-order-button">
+                    Place My Order
+                </button>
+
+            </form>
+
+            <aside class="checkout-summary">
+                <h2>Your Order</h2>
+
+                <div id="checkout-items">
+                    <!-- Products will appear here -->
+                </div>
+
+                <div class="checkout-total-row">
+                    <span>Subtotal</span>
+                    <strong id="checkout-subtotal">KSh 0</strong>
+                </div>
+
+                <div class="checkout-total-row">
+                    <span>Delivery</span>
+                    <strong id="checkout-delivery">To be confirmed</strong>
+                </div>
+
+                <div class="checkout-divider"></div>
+
+                <div class="checkout-total-row final-total">
+                    <strong>Total</strong>
+                    <strong id="checkout-total">KSh 0</strong>
+                </div>
+
+                <p class="checkout-note">
+                    Every order is prepared with care.
+                    Thank you for choosing handmade.
+                </p>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div>
+            <a href="index.html" class="logo">
+                CRAFTED<span>.</span>
+                <small>BY CHOSEN</small>
+            </a>
+
+            <p>Crafted with intention. Worn with confidence.</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="shop.html">Shop</a>
+            <a href="about.html">Our Story</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <p class="copyright">
+            © 2026 Crafted by Chosen. All rights reserved.
+        </p>
+
+    </footer>
     
 
     <script src="script.js"></script>

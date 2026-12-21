@@ -878,3 +878,81 @@ renderCart();
 updateCartCount();
 
 
+
+// =================================
+// GO TO CHECKOUT
+// =================================
+
+const checkoutButton = document.getElementById("checkout-button");
+
+if (checkoutButton) {
+    checkoutButton.addEventListener("click", function () {
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        if (cart.length === 0) {
+            alert("Your shopping bag is empty!");
+            return;
+        }
+
+        window.location.href = "checkout.html";
+    });
+}
+
+
+// =================================
+// CHECKOUT ORDER SUMMARY
+// =================================
+
+function renderCheckoutSummary() {
+    const checkoutItems = document.getElementById("checkout-items");
+
+    if (!checkoutItems) return;
+
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const subtotalElement = document.getElementById("checkout-subtotal");
+    const totalElement = document.getElementById("checkout-total");
+
+    if (cart.length === 0) {
+        checkoutItems.innerHTML = `
+            <p class="empty-checkout">
+                Your shopping bag is empty.
+                <a href="shop.html">Explore our collection</a>
+            </p>
+        `;
+
+        subtotalElement.textContent = "KSh 0";
+        totalElement.textContent = "KSh 0";
+
+        const orderButton = document.querySelector(".place-order-button");
+
+        if (orderButton) orderButton.disabled = true;
+
+        return;
+    }
+
+    let subtotal = 0;
+
+    checkoutItems.innerHTML = cart.map(item => {
+        const itemTotal = item.price * item.quantity;
+        subtotal += itemTotal;
+
+        return `
+            <div class="checkout-item">
+                <div>
+                    <strong>${item.name}</strong>
+                    <p>Quantity: ${item.quantity}</p>
+                    ${item.selectedSize ? `<p>Size: ${item.selectedSize}</p>` : ""}
+                    ${item.selectedColor ? `<p>Colour: ${item.selectedColor}</p>` : ""}
+                </div>
+
+                <strong>${formatPrice(itemTotal)}</strong>
+            </div>
+        `;
+    }).join("");
+
+    subtotalElement.textContent = formatPrice(subtotal);
+    totalElement.textContent = formatPrice(subtotal);
+}
+
+renderCheckoutSummary();
