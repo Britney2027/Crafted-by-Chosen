@@ -956,3 +956,69 @@ function renderCheckoutSummary() {
 }
 
 renderCheckoutSummary();
+
+
+const checkoutForm = document.getElementById("checkout-form");
+
+if (checkoutForm) {
+    checkoutForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        if (cart.length === 0) {
+            alert("Your shopping bag is empty!");
+            window.location.href = "shop.html";
+            return;
+        }
+
+        if (!checkoutForm.reportValidity()) {
+            return;
+        }
+
+        const orderNumber =
+            "LBC-" + Date.now().toString().slice(-8);
+
+        const subtotal = cart.reduce((total, item) => {
+            return total + item.price * item.quantity;
+        }, 0);
+
+        const order = {
+            orderNumber: orderNumber,
+            date: new Date().toISOString(),
+
+            customer: {
+                name: document.getElementById("customer-name").value.trim(),
+                email: document.getElementById("customer-email").value.trim(),
+                phone: document.getElementById("customer-phone").value.trim()
+            },
+
+            delivery: {
+                county: document.getElementById("delivery-county").value.trim(),
+                town: document.getElementById("delivery-town").value.trim(),
+                estate: document.getElementById("delivery-estate").value.trim(),
+                instructions: document.getElementById("delivery-instructions").value.trim()
+            },
+
+            paymentMethod: document.querySelector(
+                'input[name="paymentMethod"]:checked'
+            )?.value || "Not selected",
+
+            items: cart,
+            subtotal: subtotal,
+            total: subtotal,
+            status: "Pending"
+        };
+
+        const orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+        orders.push(order);
+
+        localStorage.setItem("orders", JSON.stringify(orders));
+        localStorage.setItem("latestOrder", JSON.stringify(order));
+
+        localStorage.removeItem("cart");
+
+        window.location.href = "order-success.html";
+    });
+}
