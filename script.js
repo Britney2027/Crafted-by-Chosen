@@ -1063,3 +1063,32 @@ if (successOrderNumber) {
         ).textContent = formatPrice(order.total);
     }
 }
+
+
+const contactForm = document.getElementById("contact-form");
+
+if (contactForm) {
+    contactForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById("contact-name").value.trim();
+        const email = document.getElementById("contact-email").value.trim();
+        const subject = document.getElementById("contact-subject").value.trim();
+        const message = document.getElementById("contact-message").value.trim();
+
+        const whatsappMessage =
+            `Hello Looped by Chosen!\n\n` +
+            `Name: ${name}\n` +
+            `Email: ${email}\n` +
+            `Subject: ${subject}\n\n` +
+            `Message: ${message}`;
+
+        const whatsappURL =
+            "https://wa.me/254113019076?text=" +
+            encodeURIComponent(whatsappMessage);
+
+        window.open(whatsappURL, "_blank");
+
+        contactForm.reset();
+    });
+}
