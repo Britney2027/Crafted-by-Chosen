@@ -1283,3 +1283,112 @@ h1 em, h2 em {
 }
 
 
+/* ORDER SUCCESS PAGE */
+
+.order-success-page {
+    max-width: 750px;
+    margin: 70px auto;
+    padding: 30px 25px;
+    text-align: center;
+}
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--pink);
+    color: var(--brown);
+    font-size: 35px;
+}
+
+.success-label {
+    letter-spacing: 3px;
+    font-size: 12px;
+    color: var(--taupe);
+}
+
+.order-success-page h1 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    color: var(--brown);
+    margin: 15px 0;
+}
+
+.success-message {
+    color: var(--taupe);
+    line-height: 1.7;
+}
+
+.order-details {
+    background: var(--ivory);
+    padding: 30px;
+    margin: 35px 0;
+    text-align: left;
+}
+
+.order-details > p:first-child {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--taupe);
+}
+
+#success-order-number {
+    color: var(--brown);
+    margin-bottom: 25px;
+}
+
+#success-customer-details,
+#success-order-items {
+    border-top: 1px solid #e5dcd6;
+    padding: 18px 0;
+    line-height: 1.8;
+}
+
+.success-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.success-total {
+    border-top: 1px solid #e5dcd6;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 17px;
+    color: var(--brown);
+}
+
+.payment-reminder {
+    font-size: 12px;
+    color: var(--taupe);
+    line-height: 1.6;
+    margin-top: 25px;
+}
+
+.continue-shopping {
+    display: inline-block;
+    padding: 15px 30px;
+    background: var(--brown);
+    color: white;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+    .order-success-page h1 {
+        font-size: 29px;
+    }
+
+    .order-details {
+        padding: 20px;
+    }
+}
+
+
+

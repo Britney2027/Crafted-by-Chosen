@@ -1022,3 +1022,44 @@ if (checkoutForm) {
         window.location.href = "order-success.html";
     });
 }
+
+
+const successOrderNumber = document.getElementById(
+    "success-order-number"
+);
+
+if (successOrderNumber) {
+    const order = JSON.parse(
+        localStorage.getItem("latestOrder")
+    );
+
+    if (!order) {
+        window.location.href = "shop.html";
+    } else {
+        successOrderNumber.textContent = order.orderNumber;
+
+        document.getElementById(
+            "success-customer-details"
+        ).innerHTML = `
+            <strong>Customer:</strong> ${order.customer.name}<br>
+            <strong>Phone:</strong> ${order.customer.phone}<br>
+            <strong>Delivery:</strong> ${order.delivery.estate},
+            ${order.delivery.town}, ${order.delivery.county}
+        `;
+
+        document.getElementById(
+            "success-order-items"
+        ).innerHTML = order.items.map(item => `
+            <div class="success-item">
+                <span>
+                    ${item.name} × ${item.quantity}
+                </span>
+                <strong>${formatPrice(item.price * item.quantity)}</strong>
+            </div>
+        `).join("");
+
+        document.getElementById(
+            "success-order-total"
+        ).textContent = formatPrice(order.total);
+    }
+}
